@@ -1,14 +1,22 @@
-import React, { useState } from 'react';
+import * as React from 'react';
+import { useState } from 'react';
 import { Menu, X, User, Settings, LogOut, Folder, BarChart3, ChevronDown, Bell, Search, Plus, Heart, MessageCircle, TrendingUp } from 'lucide-react';
+import { useNavigate } from 'react-router-dom';
+import { useSelector, useDispatch } from 'react-redux';
+import type { RootState } from '../store/store';
+import { logout } from '../store/slices/authSlice';
 
 const Navbar = () => {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
-  const [isLoggedIn, setIsLoggedIn] = useState(false);
-  const [isProfileDropdownOpen, setIsProfileDropdownOpen] = useState(false);
+  const isAuthenticated = useSelector((state: RootState) => state.auth.isAuthenticated);
+  // User data is available via state.auth.user if needed later
+  const dispatch = useDispatch();
+
+  const navigate = useNavigate();
 
   return (
     <nav className="bg-yellow-300 border-b-3 border-black sticky top-0 z-50 shadow-[6px_6px_0px_0px_rgba(0,0,0,1)]">
-      <div className="max-w-7xl mx-auto px-6">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6">
         <div className="flex items-center justify-between h-20">
           {/* Logo & Brand */}
           <a href="/" className="flex items-center space-x-4 group cursor-pointer">
@@ -29,51 +37,32 @@ const Navbar = () => {
           </a>
 
           {/* Main Navigation */}
-          <div className="hidden lg:flex items-center space-x-6">
-            {['EXPLORE', 'COMMUNITY', 'ABOUT'].map((item, index) => (
-              <a 
-                key={item}
-                href="#" 
-                className="group relative px-6 py-3 bg-white border-3 border-black font-black text-black uppercase tracking-wider hover:bg-cyan-400 hover:translate-x-1 hover:-translate-y-1 hover:shadow-[2px_2px_0px_0px_rgba(0,0,0,1)] transition-all duration-200 active:translate-x-0 active:translate-y-0 active:shadow-none text-sm"
-                style={{ animationDelay: `${index * 100}ms` }}
-              >
-                <span className="flex items-center space-x-1">
-                  {item === 'EXPLORE' && <Search className="w-4 h-4" />}
-                  {item === 'COMMUNITY' && <MessageCircle className="w-4 h-4" />}
-                  <span>{item}</span>
-                </span>
-                <div className="absolute inset-0 bg-magenta-500 -z-10 group-hover:translate-x-1 group-hover:translate-y-1 transition-transform duration-200 border-3 border-black"></div>
-              </a>
-            ))}
+          <div className="hidden lg:flex items-center justify-center flex-1 px-8">
+            <div className="flex items-center space-x-2">
+              {['EXPLORE', 'COMMUNITY', 'ABOUT'].map((item, index) => (
+                <a 
+                  key={item}
+                  href={item === 'EXPLORE' ? '/explore' : '#'} 
+                  className="group relative px-6 py-3 bg-white border-3 border-black font-black text-black uppercase tracking-wider hover:bg-cyan-400 hover:translate-x-1 hover:-translate-y-1 hover:shadow-[2px_2px_0px_0px_rgba(0,0,0,1)] transition-all duration-200 active:translate-x-0 active:translate-y-0 active:shadow-none text-sm"
+                  style={{ animationDelay: `${index * 100}ms` }}
+                >
+                  <span className="flex items-center space-x-1">
+                    {item === 'EXPLORE' && <Search className="w-4 h-4" />}
+                    {item === 'COMMUNITY' && <MessageCircle className="w-4 h-4" />}
+                    <span>{item}</span>
+                  </span>
+                  <div className="absolute inset-0 bg-magenta-500 -z-10 group-hover:translate-x-1 group-hover:translate-y-1 transition-transform duration-200 border-3 border-black"></div>
+                </a>
+              ))}
+            </div>
           </div>
 
           {/* Right Section */}
-          <div className="flex items-center space-x-5">
-            {/* Dashboard Components (Always Visible) */}
-            {isLoggedIn && (
-              <div className="hidden xl:flex items-center space-x-5 animate-slideInRight">
-                <div className="flex items-center space-x-4 px-5 py-3 bg-white border-3 border-black shadow-[3px_3px_0px_0px_rgba(0,0,0,1)] hover:shadow-[4px_4px_0px_0px_rgba(0,0,0,1)] hover:translate-x-1 hover:-translate-y-1 transition-all duration-200">
-                  <div className="flex items-center space-x-2 animate-pulse">
-                    <TrendingUp className="w-4 h-4 text-green-600 animate-bounce" />
-                    <span className="text-sm font-black text-black">1.2K</span>
-                    <span className="text-xs font-bold text-black uppercase">VIEWS</span>
-                  </div>
-                  <div className="w-px h-6 bg-black"></div>
-                  <div className="flex items-center space-x-2 animate-pulse">
-                    <Heart className="w-4 h-4 text-red-600 animate-ping" />
-                    <span className="text-sm font-black text-black">89</span>
-                    <span className="text-xs font-bold text-black uppercase">LIKES</span>
-                  </div>
-                </div>
-                <button className="relative p-3 bg-orange-400 border-3 border-black hover:bg-red-500 transform hover:scale-110 hover:rotate-6 transition-all duration-300 shadow-[2px_2px_0px_0px_rgba(0,0,0,1)] hover:shadow-[3px_3px_0px_0px_rgba(0,0,0,1)]">
-                  <Bell className="w-5 h-5 text-black animate-swing" />
-                  <span className="absolute -top-1 -right-1 w-5 h-5 bg-red-500 text-white text-xs font-black border-2 border-black flex items-center justify-center animate-bounce">3</span>
-                </button>
-              </div>
-            )}
+          <div className="flex items-center space-x-3 sm:space-x-4">
+            
 
             {/* Create Portfolio CTA */}
-            <button className="group relative overflow-hidden bg-gradient-to-r from-purple-500 to-pink-500 border-3 border-black font-black text-white px-6 py-3 uppercase tracking-wider shadow-[4px_4px_0px_0px_rgba(0,0,0,1)] hover:shadow-[5px_5px_0px_0px_rgba(0,0,0,1)] hover:translate-x-1 hover:-translate-y-1 transition-all duration-300 active:translate-x-0 active:translate-y-0 active:shadow-[2px_2px_0px_0px_rgba(0,0,0,1)] transform hover:scale-105 hover:rotate-1 text-sm">
+            <button className="group relative overflow-hidden bg-gradient-to-r from-purple-500 to-pink-500 border-3 border-black font-black text-white px-4 sm:px-6 py-2 sm:py-3 uppercase tracking-wider shadow-[4px_4px_0px_0px_rgba(0,0,0,1)] hover:shadow-[5px_5px_0px_0px_rgba(0,0,0,1)] hover:translate-x-1 hover:-translate-y-1 transition-all duration-300 active:translate-x-0 active:translate-y-0 active:shadow-[2px_2px_0px_0px_rgba(0,0,0,1)] transform hover:scale-105 hover:rotate-1 text-xs sm:text-sm">
               <div className="absolute inset-0 bg-gradient-to-r from-yellow-400 to-red-500 opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
               <div className="relative flex items-center space-x-2 animate-pulse">
                 <Plus className="w-4 h-4 group-hover:rotate-180 transition-transform duration-500" />
@@ -82,102 +71,29 @@ const Navbar = () => {
             </button>
 
             {/* Authentication Section */}
-            {!isLoggedIn ? (
+            {!isAuthenticated ? (
               <div className="flex items-center space-x-4">
                 <button 
-                  onClick={() => setIsLoggedIn(true)}
-                  className="bg-white border-3 border-black text-black font-black px-6 py-3 uppercase tracking-wider hover:bg-cyan-300 hover:translate-x-1 hover:-translate-y-1 hover:shadow-[2px_2px_0px_0px_rgba(0,0,0,1)] transition-all duration-200 active:translate-x-0 active:translate-y-0 active:shadow-none text-sm"
+                  onClick={() => navigate('/auth')}
+                  className="bg-white border-3 border-black text-black font-black px-4 sm:px-6 py-2 sm:py-3 uppercase tracking-wider hover:bg-cyan-300 hover:translate-x-1 hover:-translate-y-1 hover:shadow-[2px_2px_0px_0px_rgba(0,0,0,1)] transition-all duration-200 active:translate-x-0 active:translate-y-0 active:shadow-none text-xs sm:text-sm"
                 >
                   LOGIN
                 </button>
                 <button 
-                  onClick={() => setIsLoggedIn(true)}
-                  className="bg-black text-white border-3 border-black font-black px-6 py-3 uppercase tracking-wider hover:bg-gray-800 hover:translate-x-1 hover:-translate-y-1 hover:shadow-[2px_2px_0px_0px_rgba(255,255,255,1)] transition-all duration-200 active:translate-x-0 active:translate-y-0 active:shadow-none text-sm"
+                  onClick={() => navigate('/auth?mode=signup')}
+                  className="bg-black text-white border-3 border-black font-black px-4 sm:px-6 py-2 sm:py-3 uppercase tracking-wider hover:bg-gray-800 hover:translate-x-1 hover:-translate-y-1 hover:shadow-[2px_2px_0px_0px_rgba(255,255,255,1)] transition-all duration-200 active:translate-x-0 active:translate-y-0 active:shadow-none text-xs sm:text-sm"
                 >
                   SIGN UP
-                </button>
-                <button
-                  onClick={() => setIsLoggedIn(true)}
-                  className="bg-blue-500 text-white border-3 border-black font-black px-5 py-3 text-sm uppercase tracking-wider hover:bg-blue-600 hover:translate-x-1 hover:-translate-y-1 hover:shadow-[2px_2px_0px_0px_rgba(0,0,0,1)] transition-all duration-200 transform hover:rotate-3"
-                >
-                  DEMO
                 </button>
               </div>
             ) : (
               <div className="flex items-center space-x-4">
-                {/* Profile Section */}
-                <div className="relative">
-                  <button
-                    onClick={() => setIsProfileDropdownOpen(!isProfileDropdownOpen)}
-                    className="flex items-center space-x-3 p-3 bg-white border-3 border-black hover:bg-lime-300 hover:translate-x-1 hover:-translate-y-1 hover:shadow-[3px_3px_0px_0px_rgba(0,0,0,1)] transition-all duration-200 group"
-                  >
-                    <div className="relative">
-                      <div className="w-10 h-10 bg-gradient-to-br from-orange-500 to-red-600 border-2 border-black flex items-center justify-center shadow-[2px_2px_0px_0px_rgba(0,0,0,1)] group-hover:rotate-6 transition-transform duration-300">
-                        <span className="text-white text-sm font-black">JD</span>
-                      </div>
-                      <div className="absolute -bottom-1 -right-1 w-4 h-4 bg-green-400 border-2 border-black animate-pulse"></div>
-                    </div>
-                    <div className="hidden md:block text-left">
-                      <p className="text-xs font-black text-black uppercase">JOHN DOE</p>
-                      <p className="text-xs font-bold text-black uppercase opacity-70">ARTIST</p>
-                    </div>
-                    <ChevronDown className="w-4 h-4 text-black group-hover:rotate-180 transition-transform duration-300" />
-                  </button>
-
-                  {/* Profile Dropdown */}
-                  {isProfileDropdownOpen && (
-                    <div className="absolute right-0 mt-3 w-72 bg-white border-3 border-black shadow-[6px_6px_0px_0px_rgba(0,0,0,1)] z-50 animate-slideInDown">
-                      <div className="px-4 py-3 bg-yellow-300 border-b-3 border-black">
-                        <div className="flex items-center space-x-3">
-                          <div className="w-12 h-12 bg-gradient-to-br from-orange-500 to-red-600 border-3 border-black flex items-center justify-center transform rotate-3">
-                            <span className="text-white font-black text-sm">JD</span>
-                          </div>
-                          <div>
-                            <p className="font-black text-black text-sm uppercase">JOHN DOE</p>
-                            <p className="text-xs font-bold text-black uppercase opacity-70">JOHN@ARTIFY.COM</p>
-                          </div>
-                        </div>
-                      </div>
-                      
-                      <div className="py-2">
-                        {[
-                          { icon: Folder, title: 'MY PORTFOLIO', desc: 'MANAGE ARTWORKS', color: 'hover:bg-cyan-300' },
-                          { icon: BarChart3, title: 'DASHBOARD', desc: 'ANALYTICS & INSIGHTS', color: 'hover:bg-pink-300' },
-                          { icon: Settings, title: 'SETTINGS', desc: 'ACCOUNT PREFS', color: 'hover:bg-lime-300' }
-                        ].map((item, index) => (
-                          <a 
-                            key={item.title}
-                            href="#" 
-                            className={`flex items-center px-4 py-3 text-black ${item.color} hover:translate-x-2 transition-all duration-200 border-b-2 border-black group`}
-                            style={{ animationDelay: `${index * 100}ms` }}
-                          >
-                            <item.icon className="w-5 h-5 mr-3 group-hover:rotate-12 transition-transform duration-300" />
-                            <div>
-                              <p className="font-black text-sm uppercase">{item.title}</p>
-                              <p className="text-xs font-bold uppercase opacity-70">{item.desc}</p>
-                            </div>
-                          </a>
-                        ))}
-                      </div>
-                      
-                      <div className="border-t-3 border-black">
-                        <button 
-                          onClick={() => setIsLoggedIn(false)}
-                          className="flex items-center w-full px-4 py-3 text-black bg-red-300 hover:bg-red-500 hover:translate-x-2 transition-all duration-200 group font-black uppercase"
-                        >
-                          <LogOut className="w-5 h-5 mr-3 group-hover:rotate-12 transition-transform duration-300" />
-                          <span className="text-sm">SIGN OUT</span>
-                        </button>
-                      </div>
-                    </div>
-                  )}
-                </div>
-                
-                <button
-                  onClick={() => setIsLoggedIn(false)}
-                  className="bg-red-500 text-white border-3 border-black font-black px-5 py-3 text-sm uppercase tracking-wider hover:bg-red-600 hover:translate-x-1 hover:-translate-y-1 hover:shadow-[2px_2px_0px_0px_rgba(0,0,0,1)] transition-all duration-200 transform hover:rotate-3"
+                <button 
+                  onClick={() => dispatch(logout())}
+                  className="px-6 py-2 bg-red-500 text-white font-black border-3 border-black hover:bg-red-600 hover:translate-x-1 hover:-translate-y-1 hover:shadow-[3px_3px_0px_0px_rgba(0,0,0,1)] transition-all duration-200 flex items-center space-x-2"
                 >
-                  DEMO OUT
+                  <LogOut className="w-4 h-4" />
+                  <span>LOG OUT</span>
                 </button>
               </div>
             )}
@@ -198,7 +114,7 @@ const Navbar = () => {
 
         {/* Mobile Menu */}
         {isMenuOpen && (
-          <div className="lg:hidden border-t-3 border-black py-6 bg-white animate-slideInDown">
+          <div className="flex lg:hidden ml-4 border-t-3 border-black py-6 bg-white animate-slideInDown">
             <div className="space-y-4">
               {['HOME', 'EXPLORE', 'COMMUNITY', 'ABOUT'].map((item, index) => (
                 <a 
@@ -213,35 +129,29 @@ const Navbar = () => {
                 </a>
               ))}
 
-              {!isLoggedIn && (
+              {!isAuthenticated ? (
                 <div className="pt-4 space-x-4 border-t-3 border-black">
                   <button 
-                    onClick={() => setIsLoggedIn(true)}
+                    onClick={() => navigate('/auth')}
                     className="w-full text-left bg-white border-3 border-black text-black font-black py-2.5 px-4 uppercase tracking-wider hover:bg-cyan-300 hover:translate-x-2 transition-all duration-200 text-sm"
                   >
                     LOGIN
                   </button>
                   <button 
-                    onClick={() => setIsLoggedIn(true)}
+                    onClick={() => navigate('/auth?mode=signup')}
                     className="w-full bg-black text-white border-3 border-black font-black py-2.5 px-4 uppercase tracking-wider hover:bg-gray-800 hover:translate-x-2 transition-all duration-200 text-sm mt-3"
                   >
                     SIGN UP
                   </button>
                 </div>
-              )}
-
-              {isLoggedIn && (
-                <div className="pt-4 space-y-4 border-t-3 border-black">
-                  <div className="flex items-center justify-between p-3 bg-yellow-300 border-3 border-black">
-                    <div className="flex items-center space-x-3">
-                      <TrendingUp className="w-5 h-5 text-green-600 animate-bounce" />
-                      <span className="text-sm font-black">1.2K VIEWS</span>
-                    </div>
-                    <div className="flex items-center space-x-3">
-                      <Heart className="w-5 h-5 text-red-600 animate-ping" />
-                      <span className="text-sm font-black">89 LIKES</span>
-                    </div>
-                  </div>
+              ) : (
+                <div className="pt-4 space-x-4 border-t-3 border-black">
+                  <button 
+                    onClick={() => dispatch(logout())}
+                    className="w-full text-left bg-red-500 text-white border-3 border-black font-black py-2.5 px-4 uppercase tracking-wider hover:bg-red-600 hover:translate-x-2 transition-all duration-200 text-sm"
+                  >
+                    LOG OUT
+                  </button>
                 </div>
               )}
             </div>
