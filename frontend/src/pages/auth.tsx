@@ -143,7 +143,7 @@ const AuthForm: React.FC<AuthFormProps> = ({
           <button
             type="submit"
             className="w-full py-3 bg-red-500 text-white font-bold border-2 border-black shadow-[4px_4px_0px_0px_rgba(0,0,0,1)] hover:shadow-[6px_6px_0px_0px_rgba(0,0,0,1)] hover:-translate-y-0.5 hover:-translate-x-0.5 active:shadow-[2px_2px_0px_0px_rgba(0,0,0,1)] active:translate-y-0 active:translate-x-0 transition-all duration-300"
-            onClick={() => navigate('/community')}
+            onClick={handleSubmit}
           >
             {mode === "login" ? "Login" : "Sign Up"}
           </button>

@@ -4,6 +4,9 @@ import Form from './components/ui/ContactForm';
 import AuthForm from './pages/auth';
 import Community from './components/Community';
 import Buy from './components/Buy';
+import ProfilePage from './pages/ProfilePage';
+import Explore from "./components/Explore";
+import CreateArt from "./pages/CreateArt";
 
 function App() {
   return (
@@ -12,7 +15,11 @@ function App() {
       <Route path="/auth" element={<AuthForm />} />
       <Route path="/contact" element={<Form />} />
       <Route path="/explore" element={<Community />} />
-      <Route path="/buy" element={<Buy />} />
+      <Route path="/buy/:artworkId" element={<Buy />} />
+      <Route path="/buy/:artworkId" element={<Buy />} />
+      <Route path="/profilePage" element={<ProfilePage />} />
+      <Route path="/community" element={<Explore />} />
+      <Route path="/createArt" element={<CreateArt />} />
     </Routes>
   );
 }

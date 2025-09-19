@@ -2,17 +2,21 @@ import * as React from 'react';
 import { useState } from 'react';
 import { Menu, X, User, Settings, LogOut, Folder, BarChart3, ChevronDown, Bell, Search, Plus, Heart, MessageCircle, TrendingUp } from 'lucide-react';
 import { useNavigate } from 'react-router-dom';
-import { useSelector, useDispatch } from 'react-redux';
-import type { RootState } from '../store/store';
 import { logout } from '../store/slices/authSlice';
+import { useSelector } from 'react-redux';
+import { useDispatch } from 'react-redux';
+import type { RootState } from '@/types/redux';
+import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuLabel, DropdownMenuSeparator, DropdownMenuTrigger } from '@radix-ui/react-dropdown-menu';
+
+
 
 const Navbar = () => {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const isAuthenticated = useSelector((state: RootState) => state.auth.isAuthenticated);
-  // User data is available via state.auth.user if needed later
+  const user = useSelector((state: RootState) => state.auth.user);
   const dispatch = useDispatch();
-
   const navigate = useNavigate();
+
 
   return (
     <nav className="bg-yellow-300 border-b-3 border-black sticky top-0 z-50 shadow-[6px_6px_0px_0px_rgba(0,0,0,1)]">
@@ -40,9 +44,9 @@ const Navbar = () => {
           <div className="hidden lg:flex items-center justify-center flex-1 px-8">
             <div className="flex items-center space-x-2">
               {['EXPLORE', 'COMMUNITY', 'ABOUT'].map((item, index) => (
-                <a 
+                <a
                   key={item}
-                  href={item === 'EXPLORE' ? '/explore' : '#'} 
+                  href={item === 'EXPLORE' ? '/explore' : item === 'COMMUNITY' ? '/community' : '#'}
                   className="group relative px-6 py-3 bg-white border-3 border-black font-black text-black uppercase tracking-wider hover:bg-cyan-400 hover:translate-x-1 hover:-translate-y-1 hover:shadow-[2px_2px_0px_0px_rgba(0,0,0,1)] transition-all duration-200 active:translate-x-0 active:translate-y-0 active:shadow-none text-sm"
                   style={{ animationDelay: `${index * 100}ms` }}
                 >
@@ -59,27 +63,30 @@ const Navbar = () => {
 
           {/* Right Section */}
           <div className="flex items-center space-x-3 sm:space-x-4">
-            
+
 
             {/* Create Portfolio CTA */}
-            <button className="group relative overflow-hidden bg-gradient-to-r from-purple-500 to-pink-500 border-3 border-black font-black text-white px-4 sm:px-6 py-2 sm:py-3 uppercase tracking-wider shadow-[4px_4px_0px_0px_rgba(0,0,0,1)] hover:shadow-[5px_5px_0px_0px_rgba(0,0,0,1)] hover:translate-x-1 hover:-translate-y-1 transition-all duration-300 active:translate-x-0 active:translate-y-0 active:shadow-[2px_2px_0px_0px_rgba(0,0,0,1)] transform hover:scale-105 hover:rotate-1 text-xs sm:text-sm">
+            <button
+              onClick={() => navigate('/createArt')}
+              className="group relative overflow-hidden bg-gradient-to-r from-purple-500 to-pink-500 border-3 border-black font-black text-white px-4 sm:px-6 py-2 sm:py-3 uppercase tracking-wider shadow-[4px_4px_0px_0px_rgba(0,0,0,1)] hover:shadow-[5px_5px_0px_0px_rgba(0,0,0,1)] hover:translate-x-1 hover:-translate-y-1 transition-all duration-300 active:translate-x-0 active:translate-y-0 active:shadow-[2px_2px_0px_0px_rgba(0,0,0,1)] transform hover:scale-105 hover:rotate-1 text-xs sm:text-sm">
               <div className="absolute inset-0 bg-gradient-to-r from-yellow-400 to-red-500 opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
               <div className="relative flex items-center space-x-2 animate-pulse">
                 <Plus className="w-4 h-4 group-hover:rotate-180 transition-transform duration-500" />
-                <span className="group-hover:animate-bounce">CREATE PORTFOLIO</span>
+                <span className="group-hover:animate-bounce">CREATE ARTWORK</span>
               </div>
             </button>
 
             {/* Authentication Section */}
+            {/* Authentication Section */}
             {!isAuthenticated ? (
               <div className="flex items-center space-x-4">
-                <button 
+                <button
                   onClick={() => navigate('/auth')}
                   className="bg-white border-3 border-black text-black font-black px-4 sm:px-6 py-2 sm:py-3 uppercase tracking-wider hover:bg-cyan-300 hover:translate-x-1 hover:-translate-y-1 hover:shadow-[2px_2px_0px_0px_rgba(0,0,0,1)] transition-all duration-200 active:translate-x-0 active:translate-y-0 active:shadow-none text-xs sm:text-sm"
                 >
                   LOGIN
                 </button>
-                <button 
+                <button
                   onClick={() => navigate('/auth?mode=signup')}
                   className="bg-black text-white border-3 border-black font-black px-4 sm:px-6 py-2 sm:py-3 uppercase tracking-wider hover:bg-gray-800 hover:translate-x-1 hover:-translate-y-1 hover:shadow-[2px_2px_0px_0px_rgba(255,255,255,1)] transition-all duration-200 active:translate-x-0 active:translate-y-0 active:shadow-none text-xs sm:text-sm"
                 >
@@ -87,16 +94,30 @@ const Navbar = () => {
                 </button>
               </div>
             ) : (
-              <div className="flex items-center space-x-4">
-                <button 
-                  onClick={() => dispatch(logout())}
-                  className="px-6 py-2 bg-red-500 text-white font-black border-3 border-black hover:bg-red-600 hover:translate-x-1 hover:-translate-y-1 hover:shadow-[3px_3px_0px_0px_rgba(0,0,0,1)] transition-all duration-200 flex items-center space-x-2"
-                >
-                  <LogOut className="w-4 h-4" />
-                  <span>LOG OUT</span>
-                </button>
-              </div>
+              <DropdownMenu>
+                <DropdownMenuTrigger asChild>
+                  <button className="flex items-center gap-2 px-4 py-2 bg-white border-3 border-black font-black text-black uppercase tracking-wider hover:bg-yellow-300 transition-all">
+                    <User className="w-5 h-5" />
+                    <span>{user?.username || "Profile"}</span>
+                    <ChevronDown className="w-4 h-4" />
+                  </button>
+                </DropdownMenuTrigger>
+                <DropdownMenuContent className="w-48 border-2 border-black shadow-[4px_4px_0px_0px_rgba(0,0,0,1)] bg-black text-white">
+                  <DropdownMenuLabel className="font-black">My Account</DropdownMenuLabel>
+                  <DropdownMenuSeparator />
+                  <DropdownMenuItem onClick={() => navigate("/profilePage")} className="cursor-pointer">
+                    <User className="mr-2 h-4 w-4" /> Profile
+                  </DropdownMenuItem>
+                  <DropdownMenuItem
+                    onClick={() => dispatch(logout())}
+                    className="cursor-pointer text-red-600 font-bold"
+                  >
+                    <LogOut className="mr-2 h-4 w-4" /> Logout
+                  </DropdownMenuItem>
+                </DropdownMenuContent>
+              </DropdownMenu>
             )}
+
 
             {/* Mobile Menu Button */}
             <button
@@ -117,9 +138,9 @@ const Navbar = () => {
           <div className="flex lg:hidden ml-4 border-t-3 border-black py-6 bg-white animate-slideInDown">
             <div className="space-y-4">
               {['HOME', 'EXPLORE', 'COMMUNITY', 'ABOUT'].map((item, index) => (
-                <a 
+                <a
                   key={item}
-                  href="#" 
+                  href="#"
                   className="flex items-center space-x-3 text-black hover:text-white font-black py-2.5 hover:bg-black hover:translate-x-2 transition-all duration-200 uppercase tracking-wider border-b-2 border-black text-sm"
                   style={{ animationDelay: `${index * 100}ms` }}
                 >
@@ -131,13 +152,13 @@ const Navbar = () => {
 
               {!isAuthenticated ? (
                 <div className="pt-4 space-x-4 border-t-3 border-black">
-                  <button 
+                  <button
                     onClick={() => navigate('/auth')}
                     className="w-full text-left bg-white border-3 border-black text-black font-black py-2.5 px-4 uppercase tracking-wider hover:bg-cyan-300 hover:translate-x-2 transition-all duration-200 text-sm"
                   >
                     LOGIN
                   </button>
-                  <button 
+                  <button
                     onClick={() => navigate('/auth?mode=signup')}
                     className="w-full bg-black text-white border-3 border-black font-black py-2.5 px-4 uppercase tracking-wider hover:bg-gray-800 hover:translate-x-2 transition-all duration-200 text-sm mt-3"
                   >
@@ -146,7 +167,7 @@ const Navbar = () => {
                 </div>
               ) : (
                 <div className="pt-4 space-x-4 border-t-3 border-black">
-                  <button 
+                  <button
                     onClick={() => dispatch(logout())}
                     className="w-full text-left bg-red-500 text-white border-3 border-black font-black py-2.5 px-4 uppercase tracking-wider hover:bg-red-600 hover:translate-x-2 transition-all duration-200 text-sm"
                   >

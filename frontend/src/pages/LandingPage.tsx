@@ -34,6 +34,8 @@ let RINGS: any;
 const LandingPage = () => {
   const [isVisible, setIsVisible] = useState(false);
   const [currentImage, setCurrentImage] = useState(0);
+  
+  
 
   useEffect(() => {
     setIsVisible(true);

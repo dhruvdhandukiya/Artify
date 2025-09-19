@@ -2,11 +2,15 @@ import React, { useState, useEffect } from 'react';
 import { Heart, MessageCircle, ShoppingCart, Star, Eye, User, MapPin, Calendar, ChevronLeft, ChevronRight } from 'lucide-react';
 import { useNavigate } from 'react-router-dom';
 
+type CurrentSlides = {
+  [key: number]: number; // Maps artist ID to slide index
+};
+
 const Community = () => {
-  const [likedArtworks, setLikedArtworks] = useState(new Set());
-  const [comments, setComments] = useState({});
-  const [newComment, setNewComment] = useState({});
-  const [currentSlides, setCurrentSlides] = useState({});
+  const [likedArtworks, setLikedArtworks] = useState<Set<number>>(new Set());
+  const [comments, setComments] = useState<Record<string, any>>({});
+  const [newComment, setNewComment] = useState<Record<string, string>>({});
+  const [currentSlides, setCurrentSlides] = useState<CurrentSlides>({});
   const navigate = useNavigate();
 
   // Dummy artists data
@@ -74,7 +78,7 @@ const Community = () => {
   ];
 
   useEffect(() => {
-    // Initialize current slides for each artist
+   // Initialize current slides for each artist
     const initialSlides = {};
     artists.forEach(artist => {
       initialSlides[artist.id] = 0;
@@ -90,6 +94,26 @@ const Community = () => {
       newLiked.add(artworkId);
     }
     setLikedArtworks(newLiked);
+  };
+
+  const handleBuy = (artworkId: number) => {
+    // Find the artwork and its artist
+    for (const artist of artists) {
+      const artwork = artist.artworks.find(a => a.id === artworkId);
+      if (artwork) {
+        navigate(`/buy/${artworkId}`, { 
+          state: { 
+            artwork: { ...artwork, description: 'A captivating digital artwork' }, // Add description if needed
+            artist: { 
+              name: artist.name,
+              location: artist.location,
+              specialty: artist.specialty 
+            } 
+          } 
+        });
+        return;
+      }
+    }
   };
 
   const handleComment = (artworkId) => {
@@ -287,7 +311,7 @@ const Community = () => {
                     </button>
                     
                     <button className="flex items-center space-x-2 bg-gradient-to-r from-green-500 to-emerald-500 border-3 border-black px-8 py-3 font-black text-white uppercase tracking-wider hover:from-green-600 hover:to-emerald-600 hover:translate-x-1 hover:-translate-y-1 hover:shadow-[3px_3px_0px_0px_rgba(0,0,0,1)] transition-all duration-200 transform hover:scale-105"
-                    onClick={() => navigate('/buy')}
+                    onClick={() => handleBuy(artist.artworks[currentSlides[artist.id] || 0].id)}
                     >
                       <ShoppingCart className="w-5 h-5" />
                       <span>BUY NOW</span>
