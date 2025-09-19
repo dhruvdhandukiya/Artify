@@ -26,6 +26,7 @@ import {
   Rocket
 } from 'lucide-react';
 import { TypewriterEffect } from '@/components/ui/typewriter-effect';
+import Footer from '@/components/ui/Footer';
 
 // @ts-ignore
 let RINGS: any;
@@ -387,6 +388,7 @@ const LandingPage = () => {
         .hover\\:shadow-brutal-lg:hover { box-shadow: 16px 16px 0px 0px #000; }
         .hover\\:shadow-brutal-xl:hover { box-shadow: 20px 20px 0px 0px #000; }
       `}</style>
+      <Footer/>
     </div>
   );
 };
