@@ -46,7 +46,7 @@ const Navbar = () => {
               {['EXPLORE', 'COMMUNITY', 'ABOUT'].map((item, index) => (
                 <a
                   key={item}
-                  href={item === 'EXPLORE' ? '/explore' : item === 'COMMUNITY' ? '/community' : '#'}
+                  href={item === 'EXPLORE' ? '/explore' : item === 'COMMUNITY' ? '/community' : item === 'ABOUT' ? '/about' : '#'}
                   className="group relative px-6 py-3 bg-white border-3 border-black font-black text-black uppercase tracking-wider hover:bg-cyan-400 hover:translate-x-1 hover:-translate-y-1 hover:shadow-[2px_2px_0px_0px_rgba(0,0,0,1)] transition-all duration-200 active:translate-x-0 active:translate-y-0 active:shadow-none text-sm"
                   style={{ animationDelay: `${index * 100}ms` }}
                 >

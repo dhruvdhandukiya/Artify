@@ -27,6 +27,7 @@ import {
 } from 'lucide-react';
 import { TypewriterEffect } from '@/components/ui/typewriter-effect';
 import Footer from '@/components/ui/Footer';
+import { useNavigate } from 'react-router-dom';
 
 // @ts-ignore
 let RINGS: any;
@@ -34,6 +35,8 @@ let RINGS: any;
 const LandingPage = () => {
   const [isVisible, setIsVisible] = useState(false);
   const [currentImage, setCurrentImage] = useState(0);
+
+  const navigate = useNavigate();
   
   
 
@@ -179,7 +182,9 @@ const LandingPage = () => {
               CREATE YOUR PORTFOLIO
               <ArrowRight className="ml-2 h-6 w-6" />
             </Button>
-            <Button size="lg" className="bg-yellow-400 text-black border-4 border-black font-black text-lg px-8 py-6 shadow-[8px_8px_0px_0px_#4ecdc4] hover:shadow-[12px_12px_0px_0px_#4ecdc4] transform hover:-translate-x-1 hover:-translate-y-1 transition-all duration-200">
+            <Button 
+            onClick={() => navigate('/explore')}
+            size="lg" className="bg-yellow-400 text-black border-4 border-black font-black text-lg px-8 py-6 shadow-[8px_8px_0px_0px_#4ecdc4] hover:shadow-[12px_12px_0px_0px_#4ecdc4] transform hover:-translate-x-1 hover:-translate-y-1 transition-all duration-200">
               EXPLORE ARTISTS
             </Button>
           </div>

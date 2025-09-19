@@ -7,6 +7,7 @@ import Buy from './components/Buy';
 import ProfilePage from './pages/ProfilePage';
 import Explore from "./components/Explore";
 import CreateArt from "./pages/CreateArt";
+import AboutUs from "./pages/AboutUsPage";
 
 function App() {
   return (
@@ -20,6 +21,7 @@ function App() {
       <Route path="/profilePage" element={<ProfilePage />} />
       <Route path="/community" element={<Explore />} />
       <Route path="/createArt" element={<CreateArt />} />
+      <Route path="/about" element={<AboutUs />} />
     </Routes>
   );
 }
